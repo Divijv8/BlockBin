@@ -346,34 +346,69 @@ function App() {
   const isValidEmail = (email) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 
   return (
-    <div className="min-h-screen w-full min-w-[1535px] overflow-y-auto bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 relative flex items-center justify-center">
+    <div className="min-h-screen w-full overflow-y-auto bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 relative flex items-center justify-center">
       {/* Email Dialog */}
       {showEmailDialog && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60">
-          <div className="bg-white rounded-2xl shadow-xl p-8 max-w-xs w-full flex flex-col items-center">
-            <h2 className="text-xl font-semibold mb-4 text-gray-800">Enter your email</h2>
-            <input
-              type="email"
-              className="border border-gray-300 rounded-lg px-4 py-2 w-full mb-4 focus:outline-none focus:ring-2 focus:ring-blue-400 text-black" // <-- add text-black here
-              placeholder="your@email.com"
-              value={email}
-              onChange={e => setEmail(e.target.value)}
-              onKeyDown={e => {
-                if (e.key === "Enter" && isValidEmail(email)) setShowEmailDialog(false);
-              }}
-              autoFocus
-              required
-            />
-            <button
-              className="bg-blue-600 text-white px-6 py-2 rounded-lg font-medium hover:bg-blue-700 transition"
-              disabled={!isValidEmail(email)}
-              onClick={() => setShowEmailDialog(false)}
-            >
-              Continue
-            </button>
-          </div>
-        </div>
-      )}
+  <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60">
+    <div className="bg-white rounded-2xl shadow-xl p-6 max-w-sm w-full text-left">
+      
+      {/* Title */}
+      <h2 className="text-2xl font-bold text-gray-900 mb-2 text-center">
+        Welcome to BlockBin 🚀
+      </h2>
+
+      {/* Subtitle */}
+      <p className="text-sm text-gray-600 mb-4 text-center">
+        Experience decentralized, secure file storage powered by Web3.
+      </p>
+
+      {/* Info Section */}
+      <div className="bg-gray-100 rounded-lg p-4 mb-4 text-sm text-gray-700">
+        <p className="font-semibold mb-2">Before you begin, make sure you have:</p>
+        <ul className="list-disc list-inside space-y-1">
+          <li>A verified account on <span className="font-medium">web3.storage</span></li>
+          <li>A browser wallet like <span className="font-medium">MetaMask</span></li>
+          <li>Some credits in your wallet</li>
+        </ul>
+      </div>
+
+      {/* Flow Explanation */}
+      <p className="text-sm text-gray-600 mb-4">
+        Enter your email below. We’ll send you a verification email via web3.storage.
+        Once verified, make sure to connect your wallet — and then you’re good to go.
+      </p>
+
+      {/* Email Input */}
+      <input
+        type="email"
+        className="border border-gray-300 rounded-lg px-4 py-2 w-full mb-3 focus:outline-none focus:ring-2 focus:ring-blue-400 text-black"
+        placeholder="your@email.com"
+        value={email}
+        onChange={e => setEmail(e.target.value)}
+        onKeyDown={e => {
+          if (e.key === "Enter" && isValidEmail(email)) setShowEmailDialog(false);
+        }}
+        autoFocus
+        required
+      />
+
+      {/* CTA Button */}
+      <button
+        className="w-full bg-blue-600 text-white px-6 py-2 rounded-lg font-medium hover:bg-blue-700 transition disabled:opacity-50"
+        disabled={!isValidEmail(email)}
+        onClick={() => setShowEmailDialog(false)}
+      >
+        Verify Email & Continue
+      </button>
+
+      {/* Footer Note */}
+      <p className="text-xs text-gray-500 mt-3 text-center">
+        By continuing, you agree to connect a Web3 wallet to use BlockBin.
+      </p>
+    </div>
+  </div>
+)}
+
 
       {/* Background Patterns */}
       <div className="absolute inset-0 opacity-10">
@@ -383,21 +418,21 @@ function App() {
       </div>
 
       {/* Header */}
-      <div className="absolute top-8 left-8 z-10">
+      <div className="absolute top-4 left-4 sm:top-8 sm:left-8 z-10">
         <div className="backdrop-blur-md bg-white/5 border border-white/10 rounded-2xl px-6 py-3">
           <h1 className="text-white text-2xl font-light tracking-wider">BlockBin</h1>
         </div>
       </div>
 
       {/* Wallet Button */}
-      <div className="absolute top-8 right-8 z-10">
+      <div className="absolute top-4 right-4 sm:top-8 sm:right-8 z-10">
         <div className="backdrop-blur-md bg-white/5 border border-white/10 rounded-2xl p-1 hover:bg-white/10 transition-all duration-300">
           <ConnectButton />
         </div>
       </div>
 
       {/* Main */}
-      <div className="text-center space-y-8 z-10 max-w-4xl mx-auto px-4">
+      <div className="text-center space-y-8 z-10 max-w-4xl mx-auto px-4 pt-24 pb-24 sm:pt-16 sm:pb-20">
         <div className="space-y-4">
           <h2 className="text-5xl md:text-6xl font-light text-white tracking-tight">
             Store files on
@@ -645,12 +680,12 @@ function App() {
       </div>
 
       {/* Footer */}
-        <div className="absolute bottom-6 right-6 z-10">
+        <div className="absolute bottom-4 right-4 sm:bottom-6 sm:right-6 z-10">
           <div className="backdrop-blur-md bg-white/5 border border-white/10 rounded-full px-4 py-2">
           <p className="text-gray-400 text-sm font-light">Powered by Web3.Storage</p>
           </div>
         </div>
-        <div className="absolute bottom-6 left-6 z-10">
+        <div className="absolute bottom-4 left-4 sm:bottom-6 sm:left-6 z-10">
           <div className="backdrop-blur-md bg-white/5 border border-white/10 rounded-full px-4 py-2">
           <p className="text-gray-400 text-sm font-light">Made by Divij</p>
           </div>
