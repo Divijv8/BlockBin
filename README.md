@@ -1,13 +1,13 @@
 # 📦 BlockBin — Decentralized File Storage on IPFS + Blockchain
 
-BlockBin is a Web3-enabled application that allows users to securely upload files to **IPFS** using **Web3.Storage** and permanently store their metadata (like file name, hash, type, size, timestamp) on the **Ethereum blockchain** using a smart contract.
+BlockBin is a Web3-enabled application that allows users to securely upload files to **IPFS** using **Pinata** and permanently store their metadata (like file name, hash, type, size, timestamp) on the **Ethereum blockchain** using a smart contract.
 
 ---
 
 ## ✨ Features
 
 - 🔐 Connect with your Web3 wallet (via [RainbowKit](https://www.rainbowkit.com/))
-- 🪪 Login to Web3.Storage
+- 📌 Upload to IPFS through your own Pinata account, with real upload progress
 - 📁 Upload files to IPFS
 - ⛓️ Save file metadata on-chain
 - 🔎 Fetch and display all files uploaded by your wallet
@@ -21,8 +21,8 @@ BlockBin is a Web3-enabled application that allows users to securely upload file
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/yourusername/blockbin.git
-cd blockbin
+git clone https://github.com/Divijv8/FileStorage.git
+cd FileStorage
 ```
 
 ### 2. Install Dependencies
@@ -31,16 +31,26 @@ cd blockbin
 npm install
 ```
 
-### 3. Configure Smart Contract
-Update the contract.js file inside src/:
+### 3. Configure (optional)
+No configuration is required: users connect their own Pinata account in the app.
+For local development you can copy `.env.example` to `.env`:
 ```bash
-export const CONTRACT_ADDRESS = "your_contract_address_here";
-export const CONTRACT_ABI = [/* your_contract_ABI_here */];
+VITE_PINATA_JWT=eyJ...           # dev only: skips pasting your key into the app (never included in builds)
+VITE_PINATA_GATEWAY=             # dev only: your Pinata gateway domain
+VITE_WALLETCONNECT_PROJECT_ID=   # optional
+VITE_CONTRACT_ADDRESS=           # optional, your own contract on Sepolia
+VITE_SEPOLIA_RPC_URL=            # optional, custom RPC (Alchemy, Infura, ...)
 ```
-Make sure your smart contract includes:
+The contract ABI lives in `src/contract.js`. Your contract must include:
 - `uploadFile(string cid, uint256 size, string fileType, string fileName)`
 - `fileCount() view returns (uint256)`
 - `files(address, uint256) view returns (...)`
+- `event FileUploaded(...)`
+
+### 4. Run
+```bash
+npm run dev
+```
 
 ## 💡 How It Works:
 ### 🔗 Wallet Integration
@@ -48,38 +58,40 @@ Make sure your smart contract includes:
 - Uses **RainbowKit** + **wagmi** to connect Ethereum-compatible wallets.
 - Uses `useWalletClient()` and `getContract()` to read/write to the blockchain.
 
-### 🌐 IPFS via Web3.Storage
+### 🌐 IPFS via Pinata (bring your own account)
 
-- Uses `@web3-storage/w3up-client` to interact with Web3.Storage.
-- Logs in with a predefined email (`divijvermav8@gmail.com`) — change this to your own.
+- Each user connects their **own** free Pinata account by pasting an API key (JWT) in the app: click **Set up Pinata**.
+  The key needs only **Files: Write** permission.
+- The key is checked with Pinata, saved only in that user's browser (localStorage), and sent only to Pinata.
+- Files are uploaded straight from the browser to Pinata's v3 API on the public IPFS network, so each user's uploads go to their own Pinata storage.
+- Web3.Storage (later Storacha), which earlier versions used, has shut down. Files uploaded through it may no longer be reachable, but their records remain on-chain.
 
 ### ⛓️ Smart Contract Integration
 
 - Uploads metadata to the smart contract after successful IPFS upload.
-- Displays the blockchain transaction hash with a link to Etherscan.
+- Waits for the transaction to be confirmed, then shows the transaction hash with a link to Sepolia Etherscan.
 
 ### 📥 File Retrieval
 
 - Fetches user-specific uploaded files from the smart contract.
-- Verifies real-time accessibility of each file from IPFS (via `w3s.link`).
+- Checks each file's availability on IPFS and flags files the gateway reports as missing.
 
 ## Folder Structure
 ```bash
-project/
-├── public/
-├── src/
-│   ├── App.jsx           # logic and UI
-│   ├── contract.js       # Contract address and ABI
-│   └── ...
-├── package.json
-├── README.md
-└── ...
+src/
+├── App.jsx              # page layout, upload and file-list logic
+├── config.js            # chain, RPC, gateway and env settings
+├── contract.js          # contract address and ABI
+├── components/          # PinataDialog, FileList, UploadResult, Toasts, ...
+├── hooks/               # usePinataSettings, useToasts
+└── lib/                 # Pinata upload, formatting, error messages, IPFS checks
 ```
 
 ## Development Scripts
 ```bash
 npm run dev      # Start dev server
 npm run build    # Create production build
+npm run lint     # Lint the code
 ```
 
 ## 🛠 Built With
@@ -87,8 +99,8 @@ npm run build    # Create production build
 - **React** + **Tailwind CSS**
 - **RainbowKit** for wallet connection
 - **wagmi** + **viem** for blockchain interactions
-- **Web3.Storage** for IPFS-based decentralized file hosting
-- **Ethereum** or **Polygon** smart contracts
+- **Pinata** for IPFS pinning (files are public on IPFS)
+- **Ethereum (Sepolia testnet)** smart contract
 
 ---
 
@@ -107,8 +119,8 @@ npm run build    # Create production build
 
 - You must have a wallet (like MetaMask) installed.
 - Ensure your wallet is connected and has funds for gas fees (use a testnet for development).
-- Web3.Storage login uses email; update the hardcoded email for production use.
-- For testnet deployment, configure RainbowKit to use Goerli, Sepolia, or Polygon Amoy.
+- You need Sepolia ETH for gas (get some from a Sepolia faucet).
+- To use a different chain, change `CHAIN` in `src/config.js` and redeploy the contract there.
 
 ## 👨‍💻 Author
 

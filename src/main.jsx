@@ -4,47 +4,32 @@ import './index.css'
 import App from './App.jsx'
 
 import '@rainbow-me/rainbowkit/styles.css'
-import {
-  getDefaultWallets,
-  RainbowKitProvider,
-} from '@rainbow-me/rainbowkit'
-
-import {
-  WagmiProvider,
-  createConfig,
-  http,
-} from 'wagmi'
-
-import { sepolia } from 'wagmi/chains'
+import { getDefaultConfig, RainbowKitProvider, darkTheme } from '@rainbow-me/rainbowkit'
+import { WagmiProvider, fallback, http } from 'wagmi'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import { CHAIN, RPC_URLS, WALLETCONNECT_PROJECT_ID } from './config'
 
-const { connectors } = getDefaultWallets({
-  appName: 'FileStorage',
-  projectId: '22ea5156ffe0626d75227fbc4c5b1731', // Replace with actual WalletConnect project ID
-  chains: [sepolia],
-})
-
-// Updated config for wagmi v2
-const config = createConfig({
-  autoConnect: true,
-  connectors,
-  chains: [sepolia],
+const config = getDefaultConfig({
+  appName: 'BlockBin',
+  projectId: WALLETCONNECT_PROJECT_ID,
+  chains: [CHAIN],
   transports: {
-    [sepolia.id]: http(), // Uses the default public RPC
+    [CHAIN.id]: fallback(RPC_URLS.map((url) => http(url))),
   },
 })
 
-// Required for wagmi v2
 const queryClient = new QueryClient()
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <QueryClientProvider client={queryClient}>
-      <WagmiProvider config={config}>
-        <RainbowKitProvider chains={[sepolia]}>
+    <WagmiProvider config={config}>
+      <QueryClientProvider client={queryClient}>
+        <RainbowKitProvider
+          theme={darkTheme({ accentColor: '#6d5dfc', accentColorForeground: 'white', borderRadius: 'large' })}
+        >
           <App />
         </RainbowKitProvider>
-      </WagmiProvider>
-    </QueryClientProvider>
+      </QueryClientProvider>
+    </WagmiProvider>
   </StrictMode>
 )

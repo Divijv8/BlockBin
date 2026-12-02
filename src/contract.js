@@ -1,4 +1,6 @@
-export const CONTRACT_ADDRESS = "0xCE13f6b21a5821A0ebA1bac43EeE042d8aDD4A23"
+// Override with VITE_CONTRACT_ADDRESS in .env to point at your own deployment.
+export const CONTRACT_ADDRESS =
+  import.meta.env.VITE_CONTRACT_ADDRESS || "0xCE13f6b21a5821A0ebA1bac43EeE042d8aDD4A23"
 
 export const CONTRACT_ABI = [
 	{
