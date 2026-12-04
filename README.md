@@ -106,12 +106,18 @@ npm run lint     # Lint the code
 
 ## 📸 Screenshots
 
+### Landing Page
+<img width="1897" height="795" alt="image" src="https://github.com/user-attachments/assets/97388c93-04f1-4645-a8a8-ff809e708a11" />
+
+
 ### Upload Interface
-![Upload Interface](./SS/Screenshot_2025-06-21_114532.png)
+<img width="1328" height="610" alt="image" src="https://github.com/user-attachments/assets/10701638-d3aa-4337-90e4-5f580bea2926" />
+
 
 ### Files List
 
-![Files List](./SS/Screenshot_2025-06-21_114705.png)
+<img width="1402" height="375" alt="image" src="https://github.com/user-attachments/assets/c96bce5f-19a3-4cd7-aa76-c08e5a6a4395" />
+
 
 ---
 
